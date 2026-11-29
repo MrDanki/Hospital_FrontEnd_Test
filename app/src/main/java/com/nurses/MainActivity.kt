@@ -22,6 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import com.nurses.ui.theme.NursesTheme
 
+/*
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -87,5 +88,32 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 fun GreetingPreview() {
     NursesTheme {
         Greeting("Android")
+    }
+}
+*/
+
+import androidx.compose.runtime.remember
+import com.nurses.ui.HomeScreen
+import com.nurses.ui.LoginScreen
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            NursesTheme {
+                // Pantalla actual: "home" o "login"
+                var currentScreen by remember { mutableStateOf("home") }
+
+                when (currentScreen) {
+                    "login" -> LoginScreen(
+                        onBackClick = { currentScreen = "home" }
+                    )
+                    else -> HomeScreen(
+                        onLoginClick = { currentScreen = "login" },
+                        onListClick = { /* TODO: pantalla de listar enfermeros */ },
+                        onSearchClick = { /* TODO: pantalla de búsqueda */ }
+                    )
+                }
+            }
+        }
     }
 }
